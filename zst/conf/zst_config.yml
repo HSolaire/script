@@ -1,0 +1,29 @@
+# 数据库配置
+database:
+  # MySQL数据库配置
+  mysql:
+    host: localhost
+    port: 3306
+    username: root
+    password: password
+    database: zst_db
+    charset: utf8mb4
+  
+  # 连接池配置
+  pool:
+    pool_size: 10
+    max_overflow: 20
+    pool_recycle: 3600
+    pool_pre_ping: true
+
+# 应用配置
+app:
+  name: "ZST Application"
+  version: "1.0.0"
+  debug: false
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/zst.log"
