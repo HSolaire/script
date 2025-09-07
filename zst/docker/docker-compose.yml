@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: zst_backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config:/config
+    command: java -jar /app.jar --spring.config.location=file:/config/
+
+  frontend:
+    build: ./fontend
+    container_name: zst_frontend
+    ports:
+      - "80:80"
+    environment:
+      - BACKEND_HOST=backend
+    depends_on:
+      - backend
